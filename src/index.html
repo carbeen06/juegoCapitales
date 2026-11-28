@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aprende las capitales</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="app-header">
+    <h1>Aprende capitales</h1>
+    <button id="home" class="home-button" type="button" hidden>← Volver al inicio</button>
+  </header>
+
+  <section id="menu" aria-labelledby="menu-title">
+    <h2 id="menu-title">Nueva partida</h2>
+    <button id="open-practice" class="practice-button" type="button">Practicar</button>
+    <h3>Modo de juego</h3>
+    <label><input type="radio" name="mode" value="c2p" checked> Te doy la capital, escribe el país</label>
+    <label><input type="radio" name="mode" value="mc"> Te doy el país, elige la capital (opciones)</label>
+    <label><input type="radio" name="mode" value="type"> Te doy el país, escribe la capital</label>
+
+    <h3>Continente</h3>
+    <select id="cont">
+      <option value="all">Todos</option>
+      <option value="AF">África</option>
+      <option value="AM">América</option>
+      <option value="AS">Asia</option>
+      <option value="EU">Europa</option>
+      <option value="OC">Oceanía</option>
+    </select>
+
+    <h3>Cantidad</h3>
+    <label><input type="radio" name="scope" value="all" checked> Todos los países</label>
+    <label><input type="radio" name="scope" value="n"> Solo <input type="number" id="num" value="30" min="1" max="195"> países al azar</label>
+
+    <button id="start">Empezar</button>
+  </section>
+
+  <section id="game" aria-label="Partida" hidden>
+    <div id="prog" aria-live="polite"></div>
+    <div id="q"></div>
+    <div id="ans"></div>
+    <div id="fb" aria-live="polite"></div>
+    <button id="next" hidden>Siguiente →</button>
+  </section>
+
+  <section id="practice" aria-labelledby="practice-title" hidden>
+    <h2 id="practice-title">Practicar</h2>
+    <label for="practice-cont">Continente</label>
+    <select id="practice-cont">
+      <option value="all">Todos los países</option>
+      <option value="AF">África</option>
+      <option value="AM">América</option>
+      <option value="AS">Asia</option>
+      <option value="EU">Europa</option>
+      <option value="OC">Oceanía</option>
+    </select>
+    <p id="practice-count" aria-live="polite"></p>
+    <ul id="study-list" class="study-list"></ul>
+  </section>
+
+  <section id="end" aria-live="polite" hidden></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
